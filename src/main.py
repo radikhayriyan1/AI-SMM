@@ -39,6 +39,14 @@ def _setup_langfuse():
         return None, None
 
 
+def _pipeline_span(langfuse, name: str):
+    """Родительский спан пайплайна, совместимый с Langfuse v3 и v4."""
+    if hasattr(langfuse, "start_as_current_span"):  # Langfuse v3
+        return langfuse.start_as_current_span(name=name)
+    # Langfuse v4+
+    return langfuse.start_as_current_observation(name=name, as_type="span")
+
+
 def run(niche: str, task: str) -> dict:
     app = build_graph()
     initial = {"niche": niche, "task": task, "messages": [], "current_index": 0}
@@ -47,7 +55,7 @@ def run(niche: str, task: str) -> dict:
     config = {"run_name": "smm-pipeline", "recursion_limit": 50}
 
     if langfuse is not None:
-        with langfuse.start_as_current_span(name="smm-pipeline") as span:
+        with _pipeline_span(langfuse, "smm-pipeline") as span:
             span.update(input={"niche": niche, "task": task})
             result = app.invoke(initial, config=config)
             span.update(output={"posts": len(result.get("posts", []))})

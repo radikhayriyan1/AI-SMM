@@ -4,8 +4,8 @@ langchain>=0.3.0
 langchain-core>=0.3.0
 langchain-openai>=0.2.0
 
-# Наблюдаемость / трейсинг
-langfuse>=2.53.0
+# Наблюдаемость / трейсинг (v3+ — новый API: langfuse.langchain.CallbackHandler)
+langfuse>=3.0.0
 
 # Конфигурация
 python-dotenv>=1.0.0
