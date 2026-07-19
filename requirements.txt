@@ -1,0 +1,14 @@
+# Оркестрация мультиагентного графа
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# Наблюдаемость / трейсинг
+langfuse>=2.53.0
+
+# Конфигурация
+python-dotenv>=1.0.0
+
+# HTTP (используется YandexGPT OpenAI-совместимым эндпоинтом через langchain-openai)
+httpx>=0.27.0
